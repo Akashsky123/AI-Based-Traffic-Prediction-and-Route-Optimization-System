@@ -1,0 +1,8 @@
+{
+  "mae_minutes": 0.256,
+  "rmse_minutes": 0.329,
+  "r2": 0.9602,
+  "training_rows": 9600,
+  "test_rows": 2400,
+  "dataset": "synthetic; not real-world traffic"
+}
