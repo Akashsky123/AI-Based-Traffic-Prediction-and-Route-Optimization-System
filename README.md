@@ -1,59 +1,107 @@
-# AI Traffic Prediction and Route Optimization
+#  AI-Based Traffic Prediction and Route Optimization System
 
-Flask + scikit-learn Random Forest + NetworkX Dijkstra + Leaflet.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Random%20Forest-orange)
+![Flask](https://img.shields.io/badge/Flask-000000?logo=flask)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?logo=scikitlearn&logoColor=white)
+![NetworkX](https://img.shields.io/badge/NetworkX-Graph%20Theory-blue)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?logo=leaflet&logoColor=white)
 
-## Requirements
-- Python 3.10+
-- Internet access for Leaflet JS/CSS and OpenStreetMap background tiles
+##  Project Overview
 
-## Install and run
+An Artificial Intelligence-based traffic prediction and route optimization system that combines Machine Learning and graph-based algorithms to recommend efficient travel routes.
 
-Windows PowerShell:
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python generate_dataset.py
-python train_model.py
-python app.py
+The system uses a Random Forest regression model to estimate travel times under different traffic conditions and Dijkstra's algorithm to determine the fastest route between selected locations.
+
+An interactive web interface enables users to visualize traffic conditions, explore routes, and compare travel alternatives.
+
+##  Project Objectives
+
+- Predict traffic-dependent travel time using Machine Learning.
+- Identify the fastest route between source and destination.
+- Analyze the impact of time, day and rainfall on travel duration.
+- Integrate predictive analytics with graph optimization.
+- Demonstrate intelligent transportation planning.
+
+##  Key Features
+
+- Machine Learning-based travel-time prediction.
+- Intelligent route optimization using Dijkstra's algorithm.
+- Interactive map visualization.
+- Synthetic dataset containing 12,000 observations.
+- Time and weather-based traffic estimation.
+- Fastest-route and shortest-distance route comparison.
+- Flask-based REST API.
+- Model performance evaluation.
+
+##  Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Random Forest | Travel-time prediction |
+| Scikit-learn | Machine Learning |
+| NetworkX | Graph-based route optimization |
+| Dijkstra's Algorithm | Optimal path calculation |
+| Flask | Backend and REST API |
+| HTML, CSS, JavaScript | Frontend interface |
+| Leaflet.js | Interactive map visualization |
+| OpenStreetMap | Background map tiles |
+
+##  System Architecture
+
+```mermaid
+flowchart TD
+    A[Simulated Traffic Dataset] --> B[Data Preprocessing]
+    B --> C[Random Forest Regression]
+    C --> D[Trained ML Model]
+    E[User Input] --> F[Flask Backend]
+    D --> F
+    F --> G[Travel Time Prediction]
+    G --> H[Weighted Road Network]
+    H --> I[Dijkstra Algorithm]
+    I --> J[Optimized Route]
+    J --> K[Interactive Map Dashboard]
 ```
-If PowerShell activation is blocked, use `.venv\Scripts\python.exe` instead of `python` for each command.
 
-macOS/Linux:
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python generate_dataset.py
-python train_model.py
-python app.py
+##  Algorithms Used
+
+### 1. Random Forest Regression
+
+Random Forest combines multiple decision trees to estimate travel duration for road segments under different traffic scenarios.
+
+Prediction considers contextual information such as:
+
+- Road segment characteristics
+- Hour of the day
+- Day of the week
+- Rainfall conditions
+
+### 2. Dijkstra's Algorithm
+
+Dijkstra's algorithm efficiently calculates the minimum-cost path in a weighted graph.
+
+In this project, predicted segment travel times serve as edge weights, allowing the routing algorithm to recommend a faster route rather than relying only on physical distance.
+
+##  Project Structure
+
+```text
+AI-Based-Traffic-Prediction-and-Route-Optimization-System/
+│
+├── models/
+├── static/
+├── templates/
+├── app.py
+├── generate_dataset.py
+├── train_model.py
+├── road_network.py
+├── routing.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-Open http://127.0.0.1:5000
+##  How It Works
 
-## Example API
-```bash
-curl -X POST http://127.0.0.1:5000/api/route -H "Content-Type: application/json" -d '{"source":"A","destination":"H","hour":8,"day_of_week":0,"rain":1}'
-```
-
-## Workflow
-1. `road_network.py` defines a fictional road graph (nodes A-H).
-2. `generate_dataset.py` simulates 12,000 travel-time observations.
-3. `train_model.py` fits a Random Forest and saves metrics + model.
-4. `routing.py` predicts every edge's travel time for the chosen scenario, then runs Dijkstra.
-5. `app.py` serves the HTML page and route API.
-6. The Leaflet frontend draws colored edges and the selected route.
-
-## Academic limitations
-- Dataset is synthetic and generated from a rule-based simulation; good test scores do NOT establish real-world forecasting accuracy.
-- Road network is fictional, coordinates are for display only, and segments are straight map lines rather than real streets.
-- Travel time uses a departure-hour snapshot rather than changing dynamically during the journey.
-- A shortest-distance route is used as baseline; it may equal the fastest route.
-- Weather is a binary rain flag. There is no live traffic feed.
-- Do not use this project for real-world navigation.
-
-## Evaluation
-`models/metrics.json` stores MAE (minutes), RMSE (minutes), R² and dataset sizes. Train/test split is random on synthetic records, not a future-time holdout.
-
-## Suggested improvements
-Use a real road graph from OSMnx, collect historical road-segment speeds, hold out future time periods for testing, and add a live traffic source where legally and technically available.
+1. Generate synthetic traffic observations for a simulated road network.
+2. Train a
